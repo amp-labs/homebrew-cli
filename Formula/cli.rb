@@ -5,20 +5,20 @@
 class Cli < Formula
   desc "The Ampersand CLI"
   homepage ""
-  version "1.0.8"
+  version "1.0.9"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/amp-labs/cli/releases/download/v1.0.8/cli_Darwin_x86_64.tar.gz"
-      sha256 "d113082b09d3d9bdb64a401548d43d27aa33efc4aea19ad4f22d0ee9a8e02168"
+      url "https://github.com/amp-labs/cli/releases/download/v1.0.9/cli_Darwin_x86_64.tar.gz"
+      sha256 "10dde19fc2f28517edfc0fc45100ddaac7d5dd45cd53680e87199aad058a40ba"
 
       def install
         bin.install "amp"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/amp-labs/cli/releases/download/v1.0.8/cli_Darwin_arm64.tar.gz"
-      sha256 "ffd01d0b125b3031002422cdeb0490e8bd8247961f1aa3f0f604a4765eb13df1"
+      url "https://github.com/amp-labs/cli/releases/download/v1.0.9/cli_Darwin_arm64.tar.gz"
+      sha256 "b9fe6dfc1e3a8633ea4c45db5432cc161be80e02368990b81de56578fe7805be"
 
       def install
         bin.install "amp"
@@ -27,24 +27,18 @@ class Cli < Formula
   end
 
   on_linux do
-    if Hardware::CPU.intel?
-      if Hardware::CPU.is_64_bit?
-        url "https://github.com/amp-labs/cli/releases/download/v1.0.8/cli_Linux_x86_64.tar.gz"
-        sha256 "f95d45244ad8d293ef5fa81656af16b0c4b96d2ac904088755629873888036f6"
-
-        def install
-          bin.install "amp"
-        end
+    if Hardware::CPU.intel? and Hardware::CPU.is_64_bit?
+      url "https://github.com/amp-labs/cli/releases/download/v1.0.9/cli_Linux_x86_64.tar.gz"
+      sha256 "7db6c27d539437e3ae4d96ed06c5303bb4e82dd8d7ec8ffd07316f76c0108734"
+      def install
+        bin.install "amp"
       end
     end
-    if Hardware::CPU.arm?
-      if Hardware::CPU.is_64_bit?
-        url "https://github.com/amp-labs/cli/releases/download/v1.0.8/cli_Linux_arm64.tar.gz"
-        sha256 "c42fdf71461c3776072d958953eb831807c1ce508b52c45f4ab7eabba43d6062"
-
-        def install
-          bin.install "amp"
-        end
+    if Hardware::CPU.arm? and Hardware::CPU.is_64_bit?
+      url "https://github.com/amp-labs/cli/releases/download/v1.0.9/cli_Linux_arm64.tar.gz"
+      sha256 "39fd4055703ef45a1720e0d706eb7c9a253169ac937f7f2455c1e19ab1181728"
+      def install
+        bin.install "amp"
       end
     end
   end
