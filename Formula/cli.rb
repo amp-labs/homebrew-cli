@@ -5,20 +5,20 @@
 class Cli < Formula
   desc "The Ampersand CLI"
   homepage ""
-  version "1.0.9"
+  version "1.1.0"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/amp-labs/cli/releases/download/v1.0.9/cli_Darwin_x86_64.tar.gz"
-      sha256 "10dde19fc2f28517edfc0fc45100ddaac7d5dd45cd53680e87199aad058a40ba"
+      url "https://github.com/amp-labs/cli/releases/download/v1.1.0/cli_Darwin_x86_64.tar.gz"
+      sha256 "ce0a613a3245ca51ec9b2c3169bac61102d4675e26f443b76e97daaf49bb58d3"
 
       def install
         bin.install "amp"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/amp-labs/cli/releases/download/v1.0.9/cli_Darwin_arm64.tar.gz"
-      sha256 "b9fe6dfc1e3a8633ea4c45db5432cc161be80e02368990b81de56578fe7805be"
+      url "https://github.com/amp-labs/cli/releases/download/v1.1.0/cli_Darwin_arm64.tar.gz"
+      sha256 "9809540e7fa3e479f8d93f42f45ae3ca7462da2351bed058d50893612fc9a790"
 
       def install
         bin.install "amp"
@@ -27,16 +27,16 @@ class Cli < Formula
   end
 
   on_linux do
-    if Hardware::CPU.intel? and Hardware::CPU.is_64_bit?
-      url "https://github.com/amp-labs/cli/releases/download/v1.0.9/cli_Linux_x86_64.tar.gz"
-      sha256 "7db6c27d539437e3ae4d96ed06c5303bb4e82dd8d7ec8ffd07316f76c0108734"
+    if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
+      url "https://github.com/amp-labs/cli/releases/download/v1.1.0/cli_Linux_x86_64.tar.gz"
+      sha256 "936b724f3a9e75f6ba405cf7a34c3d44461c9916ba995afedc26122252d95a03"
       def install
         bin.install "amp"
       end
     end
-    if Hardware::CPU.arm? and Hardware::CPU.is_64_bit?
-      url "https://github.com/amp-labs/cli/releases/download/v1.0.9/cli_Linux_arm64.tar.gz"
-      sha256 "39fd4055703ef45a1720e0d706eb7c9a253169ac937f7f2455c1e19ab1181728"
+    if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
+      url "https://github.com/amp-labs/cli/releases/download/v1.1.0/cli_Linux_arm64.tar.gz"
+      sha256 "579bc83bda4dc52c518e235b094480d8021e1313c02044ba6f255049f7da96f0"
       def install
         bin.install "amp"
       end
