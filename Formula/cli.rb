@@ -5,22 +5,22 @@
 class Cli < Formula
   desc "The Ampersand CLI"
   homepage ""
-  version "1.1.0"
+  version "1.2.0"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/amp-labs/cli/releases/download/v1.1.0/cli_Darwin_x86_64.tar.gz"
-      sha256 "ce0a613a3245ca51ec9b2c3169bac61102d4675e26f443b76e97daaf49bb58d3"
+      url "https://github.com/amp-labs/cli/releases/download/v1.2.0/cli_Darwin_x86_64.tar.gz"
+      sha256 "6fd48e22ef028c79282fd7bb054f5701013a3b9f4ff26d8cc2b61d3725e84e66"
 
-      def install
+      define_method(:install) do
         bin.install "amp"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/amp-labs/cli/releases/download/v1.1.0/cli_Darwin_arm64.tar.gz"
-      sha256 "9809540e7fa3e479f8d93f42f45ae3ca7462da2351bed058d50893612fc9a790"
+      url "https://github.com/amp-labs/cli/releases/download/v1.2.0/cli_Darwin_arm64.tar.gz"
+      sha256 "079e73495d6c709eb1159596b0d1aca29ab7e19f3168f7e835a233adda710acd"
 
-      def install
+      define_method(:install) do
         bin.install "amp"
       end
     end
@@ -28,16 +28,16 @@ class Cli < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/amp-labs/cli/releases/download/v1.1.0/cli_Linux_x86_64.tar.gz"
-      sha256 "936b724f3a9e75f6ba405cf7a34c3d44461c9916ba995afedc26122252d95a03"
-      def install
+      url "https://github.com/amp-labs/cli/releases/download/v1.2.0/cli_Linux_x86_64.tar.gz"
+      sha256 "d69ff2de9e89b56e3eccb49b3586a1706b96b4fd4ebaef3a256d826cef7885e7"
+      define_method(:install) do
         bin.install "amp"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/amp-labs/cli/releases/download/v1.1.0/cli_Linux_arm64.tar.gz"
-      sha256 "579bc83bda4dc52c518e235b094480d8021e1313c02044ba6f255049f7da96f0"
-      def install
+      url "https://github.com/amp-labs/cli/releases/download/v1.2.0/cli_Linux_arm64.tar.gz"
+      sha256 "1ca45fdeecb0912fbc6cfd7153bc307e5b02fee127270add78632bebbaf21bbf"
+      define_method(:install) do
         bin.install "amp"
       end
     end
